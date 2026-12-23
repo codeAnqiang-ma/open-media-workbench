@@ -40,7 +40,10 @@ omw="$prefix/bin/omw"
 
 mkdir -p "$VIDEOS"
 log="$tmp.log"
-nohup "$omw" workbench open --workspace "$VIDEOS" >"$log" 2>&1 </dev/null &
+# 单独开一个会话运行。用 AI 助手安装时，它执行完命令会关掉同一组进程，nohup 挡不住。
+node -e 'const [omw, dir, log] = process.argv.slice(1);
+const out = require("node:fs").openSync(log, "a");
+require("node:child_process").spawn(omw, ["workbench", "open", "--workspace", dir], { detached: true, stdio: ["ignore", out, out] }).unref();' "$omw" "$VIDEOS" "$log"
 for _ in $(seq 1 60); do
   if grep -q "工作台已经打开" "$log"; then
     grep "工作台已经打开" "$log"
