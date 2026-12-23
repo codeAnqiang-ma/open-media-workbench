@@ -329,7 +329,7 @@ function PublishSteps({
             hint={
               entry.issues.length > 0
                 ? "中间还有几处提示，处理好以后再复制。"
-                : "在 WorkBuddy 的输入框里输入 @，选择“浏览器操作”，再粘贴这段要求。"
+                : "在 WorkBuddy 的输入框里输入 @，选择“浏览器”，再粘贴这段要求。"
             }
             onNotice={onNotice}
           />
