@@ -1,0 +1,28 @@
+Open Media Workbench (自媒体工作台)
+Copyright 2026 Open Media Workbench Contributors
+
+This product is a derivative work based on HyperFrames
+(https://github.com/heygen-com/hyperframes), originally developed by HeyGen
+and licensed under the Apache License, Version 2.0.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Summary of Modifications and Additions:
+1. Removed the upstream cloud deployment packages (aws-lambda, gcp-cloud-run,
+   sdk-playground) and the upstream hosted documentation.
+2. Added the workbench engine (`packages/studio-server/src/workbench/` and the
+   `/workbench/*` routes): video progress read from the project folders, an asset
+   library with frame sheets, a motion effect browser, a read-only check of finished videos, publishing
+   text and cover checks per platform, Douyin data import, and an optional
+   OpenAI-compatible model for typos, publishing text and footage descriptions.
+3. Added the workbench pages to `packages/studio`, beside the original editor.
+4. Added the `omw` command (`workbench`, `audit`, `assets`), which turns off the
+   upstream usage statistics and automatic updates.
+
+Notice of Non-Affiliation:
+Open Media Workbench is an independent open-source project and is not affiliated
+with, endorsed by, or sponsored by HeyGen, ByteDance/Douyin, or Tencent/WorkBuddy.
