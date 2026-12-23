@@ -267,7 +267,10 @@ function EffectDetail({ effect }: { effect: EffectView }) {
     ["不适合", effect.avoidWhen],
     ["可以改", effect.notes.join("\n")],
     ["时长", effect.duration],
-    ["来源", [effect.source, effect.origin.replace("https://github.com/", "")].join("，")],
+    [
+      "来源",
+      [effect.source, effect.origin.replace("https://github.com/", "")].filter(Boolean).join("，"),
+    ],
   ].filter(([, value]) => value);
   return (
     <>
