@@ -26,6 +26,8 @@
 
 > 帮我安装这个开源的自媒体工作台，https://github.com/codeAnqiang-ma/open-media-workbench ，按 README 里的一键安装来做，装好以后打开。
 
+AI 助手运行安装脚本时，脚本只安装，不打开。安装完成后，用后台任务运行 `omw workbench open --workspace <视频文件夹>` 并保持运行，再打开 http://localhost:3031/?mode=workbench 。
+
 ### 一键安装
 
 macOS 打开“终端”，运行：
@@ -40,7 +42,7 @@ Windows 打开 PowerShell，运行：
 irm https://raw.githubusercontent.com/codeAnqiang-ma/open-media-workbench/main/install.ps1 | iex
 ```
 
-脚本会检查 Node.js 和 FFmpeg，缺少时用 Homebrew 或 winget 安装，再安装工作台并在浏览器中打开。视频默认放在 `~/Movies/AI剪辑项目`（Windows 是 `视频\AI剪辑项目`），文件夹不存在时会自动新建。
+脚本会检查 Node.js 和 FFmpeg，缺少时用 Homebrew 或 winget 安装，再安装工作台。在终端中运行时，安装完会在浏览器中打开。视频默认放在 `~/Movies/AI剪辑项目`（Windows 是 `视频\AI剪辑项目`），文件夹不存在时会自动新建。
 
 ### 再次打开
 

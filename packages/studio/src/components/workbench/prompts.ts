@@ -44,7 +44,7 @@ export function materialPrompt(v: VideoProject): string {
 export function editPrompt(v: VideoProject): string {
   const skill = VIDEO_TYPES.find((t) => t.name === v.type)?.skill;
   const script = v.scripts[0] ? `，文稿是 ${v.scripts[0].relPath}` : "";
-  return `${skill ? `/${skill} ` : ""}剪“${v.title}”这条视频，素材在 ${materialDir(v)}${script}。先给我看剪辑方案，我确认了再剪。成片保存到 ${outputDir(v)}。`;
+  return `${skill ? `/${skill} ` : ""}剪“${v.title}”这条视频，素材在 ${materialDir(v)}${script}。先看 工作台数据/剪辑规范.md，再给我看剪辑方案，我确认了再剪。成片保存到 ${outputDir(v)}。`;
 }
 
 export function fixPrompt(v: VideoProject, video: string, findings: AuditFinding[]): string {

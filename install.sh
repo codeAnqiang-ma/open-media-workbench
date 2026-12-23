@@ -39,11 +39,16 @@ npm install -g --prefix "$prefix" --no-fund --no-audit --loglevel error "$tmp/$F
 omw="$prefix/bin/omw"
 
 mkdir -p "$VIDEOS"
+# 由 AI 助手运行时没有终端，它执行完命令会结束这里启动的程序，所以只安装，由它用后台任务打开。
+if [ ! -t 1 ]; then
+  echo "工作台已经安装：$omw"
+  echo "用后台任务运行下面的命令，保持运行："
+  echo "\"$omw\" workbench open --workspace \"$VIDEOS\""
+  echo "再打开 http://localhost:3031/?mode=workbench"
+  exit 0
+fi
 log="$tmp.log"
-# 单独开一个会话运行。用 AI 助手安装时，它执行完命令会关掉同一组进程，nohup 挡不住。
-node -e 'const [omw, dir, log] = process.argv.slice(1);
-const out = require("node:fs").openSync(log, "a");
-require("node:child_process").spawn(omw, ["workbench", "open", "--workspace", dir], { detached: true, stdio: ["ignore", out, out] }).unref();' "$omw" "$VIDEOS" "$log"
+nohup "$omw" workbench open --workspace "$VIDEOS" >"$log" 2>&1 </dev/null &
 for _ in $(seq 1 60); do
   if grep -q "工作台已经打开" "$log"; then
     grep "工作台已经打开" "$log"
